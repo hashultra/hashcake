@@ -1,19 +1,19 @@
-# HashCake v0.1.31
+# HashCake v0.1.32
 
 本版本同时提供 Linux AMD64 与 Windows AMD64。
 
 ## 更新内容
 
-- **多币种加密隧道压缩率全面跃升**：
-  - 内置基于 17 币种真实矿场流量重训的新一代多币种 Zstd 压缩字典，全面覆盖 BTC、LTC、ETC、ETC+ZIL、PRL、ZEC、KAS、CKB、ALPH、SC、BCH、XTM、GRIN、ALEO、DASH、XMR、XBT 等主流与小众币种；同时完整保留旧版内置字典兼容，已签发令牌与存量节点无需重新签发即可平滑滚动升级。
-  - 配套升级 [CakeBox v0.1.15](https://github.com/hashultra/cakebox/releases/tag/v0.1.15) 时，自动协商启用新版双向协议级无损压缩（`CompactV2` + `HexPack`）：上行覆盖 `eth_submitWork` / `eth_submitHashrate` / `submit` / Base64 证明与整数数组等非 BTC 矿池方言，下行自动压缩高熵十六进制任务数据。实测跨币种总隧道带宽较上一代再降约 **16%**（其中 PRL 降幅约 **40%**、GRIN 约 **22%**、ALEO 约 **16%**、ETC 约 **14%**），编解码延迟控制在微秒级且 100% 比特级无损。
+- **大型上行工作量证明（Base64 / Gzip Proof）无损深度压缩（`CompactV3`）**：
+  - 配套升级 [CakeBox v0.1.16](https://github.com/hashultra/cakebox/releases/tag/v0.1.16) 时，自动协商启用 `tunnel-stratum-compact-v3` 能力：针对 PRL 等携带大体积 Base64 证明负载的 `mining.submit` 上行帧，在隧道侧自动执行确定性字节级无损重压缩（突破单帧 32 KiB 滑窗限制并消除无填充 Base64 冗余），解码端逐字节严格还原并内置自检回退保护。
+  - 实测在重度大体积证明场景下，PRL 上行隧道压缩率由约 **5.1x** 跃升至 **11.2x–12.1x**（单币种隧道带宽再降超过 **52%**），跨 17 币种综合流量在上一代基础上继续显著下降，单条大证明编解码耗时仅约 1 毫秒级且 100% 比特级无损。
 - **平滑滚动升级兼容**：
-  - 服务端可同时识别新旧版本 CakeBox 与新旧内置字典，支持服务端或矿场端任意先后顺序无感升级，升级期间矿机不断链。
+  - 服务端向下完整兼容旧版 CakeBox（`v1` / `v2` 字典与 `CompactV2`），支持中心服务端或矿场客户端按任意顺序无感滚动升级，升级期间矿机连接与份额提交不受影响。
 
 ## 文件
 
-- hashcake-0.1.31-linux-amd64：HashCake 服务端 linux-amd64 可执行文件，已内嵌 Web 管理后台。
-- hashcake-0.1.31-windows.exe：HashCake 服务端 Windows x64 程序，已内嵌 Web 管理后台。
+- hashcake-0.1.32-linux-amd64：HashCake 服务端 linux-amd64 可执行文件，已内嵌 Web 管理后台。
+- hashcake-0.1.32-windows.exe：HashCake 服务端 Windows x64 程序，已内嵌 Web 管理后台。
 
 Release 资产只包含二进制文件。安装脚本位于仓库根目录 `install.sh`。
 

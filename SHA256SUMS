@@ -1,5 +1,5 @@
 12d3f474d047377cfd8c0870266179ce6b6731afb3977ef443295fedd3252ec7  README.md
-704ac503b131baa800456ddb7f51fbdec2b3237159e6094becf237f1bd1f1a7c  RELEASE_NOTES.md
+85fec2566d57977b773d00646a0b25e128e85247e238cab65b561e8f8bac4332  RELEASE_NOTES.md
 8ab82e0a01c3f05a4ef7f9efdae66999164b6be78dc411db2ccfea4f7d2ba2c7  customer/1/README.md
 fcf19f3b79255cba7ec580804041b4e4bda7356340362849a99c887f1cbf575a  customer/1/RELEASE_NOTES.md
 5c5b16352fd66cc3d1fb393f73386ba1a0ddb5019e34a898b0c43482c70ab010  customer/1/install.sh
@@ -42,6 +42,7 @@ c14c5ae11d2a71f88252e1fd5f7a6232e73247c2837273d9f835ae2d6a108761  linux-amd64/ha
 237787aa82e061487903bb4a7315ac46b3eeb0d40a82b17849a7e48e09acde5f  linux-amd64/hashcake-0.1.29-linux-amd64
 2f94626dfa6adb149d8d8d582d5e47e4e4206464fa8527b51546a78b89a49b48  linux-amd64/hashcake-0.1.30-linux-amd64
 ed8df5815feba10539921d803451848923144f9db9074e5db71bacb0653de796  linux-amd64/hashcake-0.1.31-linux-amd64
+41e0b5d81efde68205f619ddccd9ab91380d46dc643fe7796e6e11c5b75a8237  linux-amd64/hashcake-0.1.32-linux-amd64
 11a14dc6b65a9b43ad89c53e906692c3539a39e4e8c83e1db226a25e4cc8d55d  linux-amd64/hashcake-0.1.4-linux-amd64
 d88670b53bfdcf7fab382972adadef7548841c02cef8f122bf05c38021e7906c  linux-amd64/hashcake-0.1.5-linux-amd64
 113bc07e23de42f0414a9f99d1becb40d4197dec2e0b66f42aba82b20e236b38  linux-amd64/hashcake-0.1.6-linux-amd64
@@ -70,4 +71,5 @@ f7b44be94c751de505b5c753f1244afaedfd6464698358041689288b9e1b47b7  windows/hashca
 9abf7f02c9b2fc76e17280744f92ce2a267d6e44561680bffaa8f9021f1d8056  windows/hashcake-0.1.29-windows.exe
 93ba016e2b15e363612a38cdaf2301311e5eeec2e13aeb67e1136816543a8d81  windows/hashcake-0.1.30-windows.exe
 afce0c14603aa9fff6e1e5cf83c6de1544201ee17216f677f0de7ce5d8a3633d  windows/hashcake-0.1.31-windows.exe
+37bba58b8394604ae2227d989aee0e47cec1dac915bd9a26a29ce0bc0a3ddb6b  windows/hashcake-0.1.32-windows.exe
 08656905ecaf3897ddbb54c9e9a5c405969dfae5e0c0cd0b141db33b68fbc5f7  windows/hashcake-0.1.9-windows.exe
