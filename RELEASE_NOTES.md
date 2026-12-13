@@ -1,16 +1,22 @@
-# HashCake v0.1.32
+# HashCake v0.1.33
 
 本版本同时提供 Linux AMD64 与 Windows AMD64。
 
 ## 更新内容
 
-- **隧道流量进一步大幅下降**：配合 [CakeBox v0.1.17](https://github.com/hashultra/cakebox/releases/tag/v0.1.17) 使用时，PRL 等币种上行压缩率提升至 **11x–12x**（单币种流量再省超过 **52%**），混合矿场实测综合压缩率由约 **5x** 提升至 **10.6x 以上**，总隧道带宽再省超过 **53%**。
-- **平滑升级兼容**：支持中心服务端与矿场端按任意顺序升级，升级期间矿机正常在线不受影响。
+- **SHA256d 长连接与上游切换稳定性修复**：
+  - 优化 BTC / BCH / BSV / DGB / XEC / FBC / XBT 等 SHA256d 币种在长连接运行与上游矿池重连切换时的会话状态同步，修复重连后部分会话恢复迟缓或状态不同步的问题。
+- **多币种协议与双挖兼容增强**：
+  - 完善 `ETC+ZIL` 复合双挖币种配置兼容，优化 `XBT`（DATUM）原生路由路径及 `QTC` 份额计数与算力统计准确性。
+- **多备用矿池容错合并修复**：
+  - 修复合并多组矿池节点配置时误丢回退地址的问题，保障 `ALEO` 等币种在主节点波动时能够正常切换至备用矿池。
+- **运行状态上报一致性改进**：
+  - 修正已停用端口的配置状态上报逻辑，使管理界面与监控统计更加准确。
 
 ## 文件
 
-- hashcake-0.1.32-linux-amd64：HashCake 服务端 Linux 可执行文件，已内嵌 Web 管理后台。
-- hashcake-0.1.32-windows.exe：HashCake 服务端 Windows x64 程序，已内嵌 Web 管理后台。
+- hashcake-0.1.33-linux-amd64：HashCake 服务端 linux-amd64 可执行文件，已内嵌 Web 管理后台。
+- hashcake-0.1.33-windows.exe：HashCake 服务端 Windows x64 程序，已内嵌 Web 管理后台。
 
 Release 资产只包含二进制文件。安装脚本位于仓库根目录 `install.sh`。
 
@@ -20,7 +26,7 @@ Release 资产只包含二进制文件。安装脚本位于仓库根目录 `inst
 bash <(curl -fsSL https://raw.githubusercontent.com/hashultra/hashcake/main/install.sh)
 ```
 
-首次安装会随机生成 Web 后台端口和安全访问路径，并默认开启加密访问。
+首次安装会随机生成 Web 后台端口和安全访问路径，并默认开启自签 HTTPS。
 
 首次登录令牌有效 10 分钟，只用于创建首个管理员账号；账号创建成功后立即失效，之后使用账号与密码登录。
 
@@ -33,7 +39,7 @@ HASHCAKE_RELEASE_MIRROR_BASE=https://cdn.jsdmirror.com/gh/hashultra/hashcake@mai
 ## 安装器可靠性
 
 - 官方二进制下载会强制核对 `SHA256SUMS`，并在执行前检查实际版本与运行兼容性。
-- 首次安装或更新失败会恢复旧程序、服务配置和防火墙状态，避免留下半安装状态。
+- 首次安装或更新失败会恢复旧二进制、服务文件、配置元数据和防火墙状态，避免留下半安装状态。
 - 默认配置位于 `/opt/hashcake/config/hashcake.yaml`；旧路径会在更新时安全迁移。
 
 ## 配套项目
